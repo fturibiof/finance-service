@@ -6,6 +6,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TransactionModule } from './transaction/transaction.module';
 import { BudgetModule } from './budget/budget.module';
+import { InvestmentModule } from './investment/investment.module';
 
 // function withRetries<T>(
 //   fn: () => Promise<T>,
@@ -29,26 +30,27 @@ import { BudgetModule } from './budget/budget.module';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) =>
-        // withRetries(async () => {
-        {
-          return {
-            type: 'postgres',
-            host: configService.get('DB_HOST'),
-            port: parseInt(configService.get<string>('DB_PORT') ?? '5432', 10),
-            username: configService.get('DB_USER'),
-            password: configService.get('DB_PASSWORD'),
-            database: configService.get('DB_DATABASE'),
-            autoLoadEntities: true,
-            synchronize: true,
-          };
-        },
+      // withRetries(async () => {
+      {
+        return {
+          type: 'postgres',
+          host: configService.get('DB_HOST'),
+          port: parseInt(configService.get<string>('DB_PORT') ?? '5432', 10),
+          username: configService.get('DB_USER'),
+          password: configService.get('DB_PASSWORD'),
+          database: configService.get('DB_DATABASE'),
+          autoLoadEntities: true,
+          synchronize: true,
+        };
+      },
       // }),
     }),
     PrometheusModule.register(),
     TransactionModule,
     BudgetModule,
+    InvestmentModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
