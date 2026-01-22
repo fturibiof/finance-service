@@ -34,7 +34,9 @@ describe('InvestmentService', () => {
 
     service = module.get<InvestmentService>(InvestmentService);
     logger = module.get<Logger>(Logger);
-    investmentRepo = module.get<Repository<Investment>>(getRepositoryToken(Investment));
+    investmentRepo = module.get<Repository<Investment>>(
+      getRepositoryToken(Investment),
+    );
   });
 
   it('should be defined', () => {

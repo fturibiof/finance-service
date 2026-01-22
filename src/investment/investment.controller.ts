@@ -13,7 +13,7 @@ import { UpdateInvestmentDto } from './dto/update-investment.dto';
 
 @Controller('investment')
 export class InvestmentController {
-  constructor(private readonly investmentService: InvestmentService) { }
+  constructor(private readonly investmentService: InvestmentService) {}
 
   @Get()
   findAll() {
@@ -31,7 +31,10 @@ export class InvestmentController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateInvestmentDto: UpdateInvestmentDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateInvestmentDto: UpdateInvestmentDto,
+  ) {
     return this.investmentService.update(+id, updateInvestmentDto);
   }
 

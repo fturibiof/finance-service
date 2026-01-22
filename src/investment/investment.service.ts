@@ -8,9 +8,10 @@ import { UpdateInvestmentDto } from './dto/update-investment.dto';
 @Injectable()
 export class InvestmentService {
   constructor(
-    @InjectRepository(Investment) private investmentRepo: Repository<Investment>,
+    @InjectRepository(Investment)
+    private investmentRepo: Repository<Investment>,
     private readonly logger: Logger,
-  ) { }
+  ) {}
   SERVICE: string = InvestmentService.name;
 
   findAll(): Promise<Investment[]> {
@@ -24,7 +25,11 @@ export class InvestmentService {
     });
 
     if (!investment) {
-      this.logger.error(`Could not find investment ${id}`, undefined, this.SERVICE);
+      this.logger.error(
+        `Could not find investment ${id}`,
+        undefined,
+        this.SERVICE,
+      );
       throw new NotFoundException(`Investment with ID ${id} not found`);
     }
     return investment;
@@ -43,9 +48,16 @@ export class InvestmentService {
 
   async update(id: number, updateInvestmentDto: UpdateInvestmentDto) {
     this.logger.log(`Updating investment ${id}`, this.SERVICE);
-    const result = await this.investmentRepo.update({ id }, updateInvestmentDto);
+    const result = await this.investmentRepo.update(
+      { id },
+      updateInvestmentDto,
+    );
     if (result.affected === 0) {
-      this.logger.error(`Could not update investment ${id}`, undefined, this.SERVICE);
+      this.logger.error(
+        `Could not update investment ${id}`,
+        undefined,
+        this.SERVICE,
+      );
       throw new NotFoundException(`Investment with ID ${id} not found`);
     }
     return result;
@@ -55,7 +67,11 @@ export class InvestmentService {
     this.logger.log(`Removing investment ${id}`, this.SERVICE);
     const result = await this.investmentRepo.delete({ id });
     if (result.affected === 0) {
-      this.logger.error(`Could not remove investment ${id}`, undefined, this.SERVICE);
+      this.logger.error(
+        `Could not remove investment ${id}`,
+        undefined,
+        this.SERVICE,
+      );
       throw new NotFoundException(`Investment with ID ${id} not found`);
     }
     return result;

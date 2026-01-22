@@ -9,4 +9,4 @@ import { InvestmentController } from './investment.controller';
   controllers: [InvestmentController],
   providers: [InvestmentService, Logger],
 })
-export class InvestmentModule { }
+export class InvestmentModule {}

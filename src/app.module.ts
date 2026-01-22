@@ -30,19 +30,19 @@ import { InvestmentModule } from './investment/investment.module';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) =>
-      // withRetries(async () => {
-      {
-        return {
-          type: 'postgres',
-          host: configService.get('DB_HOST'),
-          port: parseInt(configService.get<string>('DB_PORT') ?? '5432', 10),
-          username: configService.get('DB_USER'),
-          password: configService.get('DB_PASSWORD'),
-          database: configService.get('DB_DATABASE'),
-          autoLoadEntities: true,
-          synchronize: true,
-        };
-      },
+        // withRetries(async () => {
+        {
+          return {
+            type: 'postgres',
+            host: configService.get('DB_HOST'),
+            port: parseInt(configService.get<string>('DB_PORT') ?? '5432', 10),
+            username: configService.get('DB_USER'),
+            password: configService.get('DB_PASSWORD'),
+            database: configService.get('DB_DATABASE'),
+            autoLoadEntities: true,
+            synchronize: true,
+          };
+        },
       // }),
     }),
     PrometheusModule.register(),
@@ -53,4 +53,4 @@ import { InvestmentModule } from './investment/investment.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
